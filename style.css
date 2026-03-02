@@ -1,0 +1,269 @@
+/* 复古打地鼠 - 街机/CRT 风格 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-dark: #1a1a2e;
+  --bg-board: #16213e;
+  --accent: #e94560;
+  --accent-glow: #ff6b6b;
+  --hole: #0f3460;
+  --mole: #533483;
+  --mole-up: #e94560;
+  --bomb: #2d2d2d;
+  --text: #eaeaea;
+  --pixel-font: 'Press Start 2P', cursive;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-dark);
+  color: var(--text);
+  font-family: var(--pixel-font);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+body.shake {
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+/* CRT 效果 */
+.crt {
+  position: relative;
+  padding: 20px;
+  border: 6px solid #333;
+  border-radius: 8px;
+  background: #0d0d0d;
+  box-shadow: 0 0 40px rgba(233, 69, 96, 0.2), inset 0 0 80px rgba(0,0,0,0.5);
+}
+
+.crt::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.15) 2px,
+    rgba(0,0,0,0.15) 4px
+  );
+  pointer-events: none;
+  border-radius: 2px;
+}
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 1px,
+    rgba(0,0,0,0.12) 1px,
+    rgba(0,0,0,0.12) 2px
+  );
+  pointer-events: none;
+  border-radius: 2px;
+}
+
+.game-wrap {
+  position: relative;
+  background: linear-gradient(180deg, #2a2a4a 0%, var(--bg-board) 100%);
+  padding: 24px;
+  border-radius: 4px;
+  min-width: 340px;
+}
+
+.arcade-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.arcade-header h1 {
+  font-size: 18px;
+  color: var(--accent);
+  text-shadow: 0 0 10px var(--accent-glow);
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+
+.info-bar {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-size: 10px;
+  color: #aaa;
+}
+
+.info-bar strong {
+  color: var(--text);
+  margin-left: 4px;
+}
+
+/* 地鼠洞网格 */
+.board {
+  margin-bottom: 20px;
+}
+
+.holes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.hole {
+  aspect-ratio: 1;
+  background: var(--hole);
+  border-radius: 50%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 15%;
+  position: relative;
+  border: 4px solid #0a0a1a;
+  box-shadow: inset 0 4px 12px rgba(0,0,0,0.5);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.hole:active {
+  transform: scale(0.98);
+}
+
+/* 地鼠 / 炸弹 */
+.mole {
+  width: 70%;
+  height: 70%;
+  background: var(--mole);
+  border-radius: 50% 50% 45% 45%;
+  position: absolute;
+  bottom: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: bottom 0.15s ease-out;
+  border: 3px solid #3d2a5c;
+  box-shadow: 0 -4px 0 rgba(0,0,0,0.3);
+  cursor: pointer;
+}
+
+.mole::before {
+  content: '🐹';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 28px;
+}
+
+.mole[data-type="bomb"] {
+  background: var(--bomb);
+  border-color: #444;
+}
+
+.mole[data-type="bomb"]::before {
+  content: '💣';
+  font-size: 24px;
+}
+
+.mole.up {
+  bottom: 5%;
+}
+
+.mole.up[data-type="mole"]::before {
+  content: '🐹';
+}
+
+.mole.up[data-type="bomb"]::before {
+  content: '💣';
+}
+
+/* 按钮 */
+.controls {
+  text-align: center;
+}
+
+.btn-arcade {
+  font-family: var(--pixel-font);
+  font-size: 12px;
+  padding: 12px 24px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #b8324a, 0 6px 8px rgba(0,0,0,0.3);
+  transition: transform 0.05s, box-shadow 0.05s;
+}
+
+.btn-arcade:hover:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 3px 0 #b8324a, 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.btn-arcade:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #b8324a, 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.btn-arcade:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.hint {
+  margin-top: 12px;
+  font-size: 8px;
+  color: #888;
+  line-height: 1.6;
+}
+
+/* 游戏结束 */
+.game-over {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border-radius: 4px;
+}
+
+.game-over.hidden {
+  display: none;
+}
+
+.game-over p {
+  font-size: 14px;
+  color: var(--accent);
+}
+
+.game-over #finalScore {
+  color: #fff;
+  font-size: 24px;
+}
+
+@media (max-width: 400px) {
+  .holes {
+    gap: 8px;
+  }
+  .arcade-header h1 {
+    font-size: 14px;
+  }
+}
