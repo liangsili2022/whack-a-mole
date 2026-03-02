@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>复古打地鼠</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="crt">
+    <div class="scanlines"></div>
+    <div class="game-wrap">
+      <header class="arcade-header">
+        <h1>🐹 打地鼠</h1>
+        <div class="info-bar">
+          <span class="score">得分: <strong id="score">0</strong></span>
+          <span class="time">剩余: <strong id="timer">30</strong>s</span>
+          <span class="high">最高: <strong id="highScore">0</strong></span>
+        </div>
+      </header>
+      <main class="board">
+        <div class="holes" id="holes"></div>
+      </main>
+      <div class="controls">
+        <button id="startBtn" class="btn-arcade">开始游戏</button>
+        <p class="hint">点击冒头的地鼠得分，别点到炸弹！</p>
+      </div>
+      <div id="gameOver" class="game-over hidden">
+        <p>游戏结束</p>
+        <p>得分: <span id="finalScore">0</span></p>
+        <button id="restartBtn" class="btn-arcade">再来一局</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
